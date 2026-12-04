@@ -1,0 +1,23 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["KlasorYolu","DimSube","DimUrun","FactHedef"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimSube
+ref table DateTableTemplate_3b931af9-71b0-42eb-909d-4a04e59edf26
+ref table LocalDateTable_957f93fa-5a67-426d-a12d-bdea30f42906
+ref table DimUrun
+ref table FactHedef
+ref table LocalDateTable_0e3ec477-61ab-423e-9f6a-43b45c6412fd
+
+ref cultureInfo tr-TR
+

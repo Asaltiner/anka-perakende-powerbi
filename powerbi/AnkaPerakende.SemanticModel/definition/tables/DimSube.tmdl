@@ -1,0 +1,89 @@
+table DimSube
+	lineageTag: d0afaaef-d7ff-40af-a88e-42f1cbe6431c
+
+	column 'Şube Kodu'
+		dataType: string
+		lineageTag: b161bd94-6316-402f-9333-d2852ff04ab3
+		summarizeBy: none
+		sourceColumn: Şube Kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Şube Adı'
+		dataType: string
+		lineageTag: ffca9fef-7b8e-4dc4-ba97-1b302ca6555c
+		summarizeBy: none
+		sourceColumn: Şube Adı
+
+		annotation SummarizationSetBy = Automatic
+
+	column Şehir
+		dataType: string
+		lineageTag: 9f429a78-04e8-4576-9b86-0550b5639481
+		summarizeBy: none
+		sourceColumn: Şehir
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bölge
+		dataType: string
+		lineageTag: cd0ff755-ee69-4c8f-a8e7-f5d9569beba2
+		summarizeBy: none
+		sourceColumn: Bölge
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Açılış Tarihi'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b9971bcd-8082-404a-9a38-77acb0024d76
+		summarizeBy: none
+		sourceColumn: Açılış Tarihi
+
+		variation Varyasyon
+			isDefault
+			relationship: 291fbe9e-d5fd-4249-a303-2ca54d6fba2c
+			defaultHierarchy: LocalDateTable_957f93fa-5a67-426d-a12d-bdea30f42906.'Tarih Hiyerarşisi'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Metrekare
+		dataType: int64
+		formatString: 0
+		lineageTag: 5abfe8cc-b320-4ce9-87b5-755ef88485bf
+		summarizeBy: sum
+		sourceColumn: Metrekare
+
+		annotation SummarizationSetBy = Automatic
+
+	column Müdür
+		dataType: string
+		lineageTag: 6253506b-99d5-48cf-8cb4-4cd2553d8fd2
+		summarizeBy: none
+		sourceColumn: Müdür
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSube = m
+		mode: import
+		source =
+				let
+				    Kaynak = Excel.Workbook(File.Contents(KlasorYolu & "Subeler.xlsx"), null, true),
+				    Subeler_Sheet = Kaynak{[Item="Subeler",Kind="Sheet"]}[Data],
+				    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Subeler_Sheet, [PromoteAllScalars=true]),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Tanıtılan Üst Bilgiler",{{"Şube Kodu", type text}, {"Şube Adı", type text}, {"Şehir", type text}, {"Bölge", type text}, {"Açılış Tarihi", type text}, {"Metrekare", Int64.Type}, {"Müdür", type text}}),
+				    #"Yerel Ayar ile Değiştirilen Tür" = Table.TransformColumnTypes(#"Değiştirilen Tür", {{"Açılış Tarihi", type date}}, "tr-TR"),
+				    #"Kırpılmış Metin" = Table.TransformColumns(#"Yerel Ayar ile Değiştirilen Tür",{{"Şube Adı", Text.Trim, type text}, {"Şehir", Text.Trim, type text}, {"Bölge", Text.Trim, type text}, {"Müdür", Text.Trim, type text}, {"Şube Kodu", Text.Trim, type text}}),
+				    #"Temizlenmiş Metin" = Table.TransformColumns(#"Kırpılmış Metin",{{"Şube Adı", Text.Clean, type text}, {"Şehir", Text.Clean, type text}, {"Bölge", Text.Clean, type text}, {"Müdür", Text.Clean, type text}, {"Şube Kodu", Text.Clean, type text}}),
+				    #"Değiştirilen Değer" = Table.ReplaceValue(#"Temizlenmiş Metin","istanbul","İstanbul",Replacer.ReplaceText,{"Şehir"}),
+				    #"Değiştirilen Değer1" = Table.ReplaceValue(#"Değiştirilen Değer","IZMIR","İzmir",Replacer.ReplaceText,{"Şehir"}),
+				    #"Değiştirilen Değer2" = Table.ReplaceValue(#"Değiştirilen Değer1","marmara","Marmara",Replacer.ReplaceText,{"Bölge"})
+				in
+				    #"Değiştirilen Değer2"
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,60 @@
+table FactHedef
+	lineageTag: 7b126fdd-3c6b-4f9d-89f3-11ea089d743e
+
+	column Şube
+		dataType: string
+		lineageTag: 02f67f2d-134a-42f2-94fb-d7b586a1f15f
+		summarizeBy: none
+		sourceColumn: Şube
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hedef Tutar'
+		dataType: decimal
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: 2f9c2418-1d46-47e4-abf2-ac5096fb2fc2
+		summarizeBy: sum
+		sourceColumn: Hedef Tutar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	column Tarih
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e0eae40-e2c6-417d-a81d-3ba0eac07aa6
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		variation Varyasyon
+			isDefault
+			relationship: 2cb449c3-bb21-4676-9a91-3e17ec7dce3f
+			defaultHierarchy: LocalDateTable_0e3ec477-61ab-423e-9f6a-43b45c6412fd.'Tarih Hiyerarşisi'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactHedef = m
+		mode: import
+		source =
+				let
+				    Kaynak = Excel.Workbook(File.Contents(KlasorYolu & "Hedefler.xlsx"), null, true),
+				    Hedefler_Sheet = Kaynak{[Item="Hedefler",Kind="Sheet"]}[Data],
+				    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Hedefler_Sheet, [PromoteAllScalars=true]),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Tanıtılan Üst Bilgiler",{{"Yıl", Int64.Type}, {"Şube", type text}, {"Ocak", Int64.Type}, {"Şubat", Int64.Type}, {"Mart", Int64.Type}, {"Nisan", Int64.Type}, {"Mayıs", Int64.Type}, {"Haziran", Int64.Type}, {"Temmuz", Int64.Type}, {"Ağustos", Int64.Type}, {"Eylül", Int64.Type}, {"Ekim", Int64.Type}, {"Kasım", Int64.Type}, {"Aralık", Int64.Type}}),
+				    #"Diğer Özet Sütunlar Çözüldü" = Table.UnpivotOtherColumns(#"Değiştirilen Tür", {"Şube", "Yıl"}, "Öznitelik", "Değer"),
+				    #"Yeniden Adlandırılan Sütunlar" = Table.RenameColumns(#"Diğer Özet Sütunlar Çözüldü",{{"Öznitelik", "Ay"}, {"Değer", "Hedef Tutar"}}),
+				    #"Özel Eklendi" = Table.AddColumn(#"Yeniden Adlandırılan Sütunlar", "Tarih", each Date.FromText("1 " & [Ay] & " " & Text.From([Yıl]), [Format="d MMMM yyyy", Culture="tr-TR"])),
+				    #"Değiştirilen Tür1" = Table.TransformColumnTypes(#"Özel Eklendi",{{"Tarih", type date}}),
+				    #"Kaldırılan Sütunlar" = Table.RemoveColumns(#"Değiştirilen Tür1",{"Yıl", "Ay"}),
+				    #"Kırpılmış Metin" = Table.TransformColumns(#"Kaldırılan Sütunlar",{{"Şube", Text.Trim, type text}}),
+				    #"Değiştirilen Tür2" = Table.TransformColumnTypes(#"Kırpılmış Metin",{{"Hedef Tutar", Currency.Type}})
+				in
+				    #"Değiştirilen Tür2"
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

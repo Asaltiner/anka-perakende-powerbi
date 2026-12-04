@@ -1,0 +1,8 @@
+/// Ham veri klasörünün yolu
+expression KlasorYolu = "C:\Projeler\anka-perakende-powerbi\data\raw\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d9cd76f6-2f48-4abd-b6ca-c54383d04e34
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Text
+

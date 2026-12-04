@@ -1,0 +1,81 @@
+table DimUrun
+	lineageTag: cadee6e7-cef5-4277-9bed-bcc5c4960d86
+
+	column 'Ürün Kodu'
+		dataType: string
+		lineageTag: 20cd2a02-ce24-4469-9cbe-c2c1d4f9316b
+		summarizeBy: none
+		sourceColumn: Ürün Kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ürün Adı'
+		dataType: string
+		lineageTag: 95a3e2e1-586d-4b1f-841a-928f2740a582
+		summarizeBy: none
+		sourceColumn: Ürün Adı
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kategori
+		dataType: string
+		lineageTag: 5754f7ec-57b0-4a13-a2e0-fbce411d745b
+		summarizeBy: none
+		sourceColumn: Kategori
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Liste Fiyatı'
+		dataType: decimal
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: e1120a09-1e54-4847-a538-8ce2fd6ab5af
+		summarizeBy: sum
+		sourceColumn: Liste Fiyatı
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	column 'Birim Maliyet'
+		dataType: decimal
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: 1581ea6f-718e-45b9-a85d-bcd8ca7f7e45
+		summarizeBy: sum
+		sourceColumn: Birim Maliyet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	column 'Maliyet Tahmini mi'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b54218e1-3d0a-418a-8a73-ae94cc5c19ea
+		summarizeBy: none
+		sourceColumn: Maliyet Tahmini mi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimUrun = m
+		mode: import
+		source =
+				let
+				    Kaynak = Excel.Workbook(File.Contents("C:\Users\asalt\OneDrive\Masaüstü\Anka_Perakende_Veri\Urunler.xlsx"), null, true),
+				    Urunler_Sheet = Kaynak{[Item="Urunler",Kind="Sheet"]}[Data],
+				    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Urunler_Sheet, [PromoteAllScalars=true]),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Tanıtılan Üst Bilgiler",{{"Ürün Kodu", type text}, {"Ürün Adı", type text}, {"Kategori", type text}, {"Liste Fiyatı", type number}, {"Birim Maliyet", type number}}),
+				    #"Kırpılmış Metin" = Table.TransformColumns(#"Değiştirilen Tür",{{"Ürün Kodu", Text.Trim, type text}, {"Ürün Adı", Text.Trim, type text}, {"Kategori", Text.Trim, type text}}),
+				    #"Temizlenmiş Metin" = Table.TransformColumns(#"Kırpılmış Metin",{{"Ürün Kodu", Text.Clean, type text}, {"Ürün Adı", Text.Clean, type text}, {"Kategori", Text.Clean, type text}}),
+				    #"Değiştirilen Değer" = Table.ReplaceValue(#"Temizlenmiş Metin","elektronik","Elektronik",Replacer.ReplaceText,{"Kategori"}),
+				    #"Değiştirilen Değer1" = Table.ReplaceValue(#"Değiştirilen Değer","","Ev & Yaşam",Replacer.ReplaceValue,{"Kategori"}),
+				    #"Kaldırılan Yinelenenler" = Table.Distinct(#"Değiştirilen Değer1", {"Ürün Kodu"}),
+				    #"Özel Eklendi" = Table.AddColumn(#"Kaldırılan Yinelenenler", "Maliyet Tahmini mi", each [Birim Maliyet] = null),
+				    #"Değiştirilen Değer2" = Table.ReplaceValue(#"Özel Eklendi",null,each [Liste Fiyatı] * 0.6,Replacer.ReplaceValue,{"Birim Maliyet"}),
+				    #"Değiştirilen Tür1" = Table.TransformColumnTypes(#"Değiştirilen Değer2",{{"Liste Fiyatı", Currency.Type}, {"Maliyet Tahmini mi", type logical}, {"Birim Maliyet", Currency.Type}})
+				in
+				    #"Değiştirilen Tür1"
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

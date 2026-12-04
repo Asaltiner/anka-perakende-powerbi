@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AnkaPerakende"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2bd55159-51e0-4346-be81-a69ef72dfc5c"
+  }
+}

@@ -1,0 +1,10 @@
+relationship 291fbe9e-d5fd-4249-a303-2ca54d6fba2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimSube.'Açılış Tarihi'
+	toColumn: LocalDateTable_957f93fa-5a67-426d-a12d-bdea30f42906.Date
+
+relationship 2cb449c3-bb21-4676-9a91-3e17ec7dce3f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactHedef.Tarih
+	toColumn: LocalDateTable_0e3ec477-61ab-423e-9f6a-43b45c6412fd.Date
+
