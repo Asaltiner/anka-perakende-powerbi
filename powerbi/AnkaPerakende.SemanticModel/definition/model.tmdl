@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["KlasorYolu","DimSube","DimUrun","FactHedef"]
+annotation PBI_QueryOrder = ["KlasorYolu","DimSube","DimUrun","FactHedef","FactSatis_Kaynak","FactSatis_2024"]
 
 annotation PBI_ProTooling = ["DevMode"]
 

@@ -6,3 +6,52 @@ expression KlasorYolu = "C:\Projeler\anka-perakende-powerbi\data\raw\" meta [IsP
 
 	annotation PBI_ResultType = Text
 
+expression FactSatis_Kaynak =
+		let
+		    Kaynak = Folder.Files(KlasorYolu & "Satislar"),
+		    #"Filtrelenen Satırlar" = Table.SelectRows(Kaynak, each not Text.Contains([Name], "Kopya")),
+		    #"Filtrelenen Satırlar1" = Table.SelectRows(#"Filtrelenen Satırlar", each ([Extension] = ".xlsx")),
+		    #"Kaldırılan Diğer Sütunlar" = Table.SelectColumns(#"Filtrelenen Satırlar1",{"Content", "Name"}),
+		    #"Eklenen İlk Karakterler" = Table.AddColumn(#"Kaldırılan Diğer Sütunlar", "İlk Karakterler", each Text.Start([Name], 4), type text),
+		    #"Yeniden Adlandırılan Sütunlar" = Table.RenameColumns(#"Eklenen İlk Karakterler",{{"İlk Karakterler", "Yil"}})
+		in
+		    #"Yeniden Adlandırılan Sütunlar"
+	lineageTag: 452ec588-0145-40ff-b529-59a05e3901cc
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+
+expression FactSatis_2024 =
+		let
+		    Kaynak = FactSatis_Kaynak,
+		    #"Filtrelenen Satırlar" = Table.SelectRows(Kaynak, each ([Yil] = "2024")),
+		    #"Özel Eklendi" = Table.AddColumn(#"Filtrelenen Satırlar", "Veri", each Excel.Workbook([Content], true){[Item="Satislar", Kind="Sheet"]}[Data]),
+		    #"Kaldırılan Sütunlar" = Table.RemoveColumns(#"Özel Eklendi",{"Content", "Yil"}),
+		    #"Genişletilen Veri" = Table.ExpandTableColumn(#"Kaldırılan Sütunlar", "Veri", {"Fatura No", "Tarih", "Şube Kodu", "Müşteri Kodu", "Ürün Kodu", "Adet", "Birim Fiyat", "İndirim %", "Ödeme Tipi"}, {"Fatura No", "Tarih", "Şube Kodu", "Müşteri Kodu", "Ürün Kodu", "Adet", "Birim Fiyat", "İndirim %", "Ödeme Tipi"}),
+		    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Genişletilen Veri",{{"Tarih", type date}, {"Fatura No", type text}, {"Şube Kodu", type text}, {"Müşteri Kodu", type text}, {"Ürün Kodu", type text}, {"Adet", Int64.Type}, {"Birim Fiyat", Currency.Type}, {"İndirim %", Int64.Type}, {"Ödeme Tipi", type text}}),
+		    #"Kırpılmış Metin" = Table.TransformColumns(#"Değiştirilen Tür",{{"Şube Kodu", Text.Trim, type text}}),
+		    #"Büyük Harf Yapılmış Metin" = Table.TransformColumns(#"Kırpılmış Metin",{{"Şube Kodu", Text.Upper, type text}}),
+		    #"Değiştirilen Değer" = Table.ReplaceValue(#"Büyük Harf Yapılmış Metin","İ","I",Replacer.ReplaceText,{"Şube Kodu"}),
+		    #"Filtrelenen Satırlar1" = Table.SelectRows(#"Değiştirilen Değer", each [Fatura No] <> null and [Fatura No] <> ""),
+		    #"Değiştirilen Değer1" = Table.ReplaceValue(#"Filtrelenen Satırlar1","KK","Kredi Kartı",Replacer.ReplaceText,{"Ödeme Tipi"}),
+		    #"Değiştirilen Değer2" = Table.ReplaceValue(#"Değiştirilen Değer1","Banka kartı","Banka Kartı",Replacer.ReplaceText,{"Ödeme Tipi"}),
+		    #"Değiştirilen Değer3" = Table.ReplaceValue(#"Değiştirilen Değer2","nakit","Nakit",Replacer.ReplaceText,{"Ödeme Tipi"}),
+		    #"Değiştirilen Değer4" = Table.ReplaceValue(#"Değiştirilen Değer3","Havale","EFT/Havale",Replacer.ReplaceValue,{"Ödeme Tipi"}),
+		    #"Kaldırılan Yinelenenler" = Table.Distinct(#"Değiştirilen Değer4"),
+		    #"Bölünen Sütun" = Table.TransformColumns(#"Kaldırılan Yinelenenler", {{"İndirim %", each _ / 100, type number}}),
+		    #"Değiştirilen Tür1" = Table.TransformColumnTypes(#"Bölünen Sütun",{{"İndirim %", type number}}),
+		    #"Yeniden Adlandırılan Sütunlar" = Table.RenameColumns(#"Değiştirilen Tür1",{{"İndirim %", "İndirim Oranı"}}),
+		    #"Özel Eklendi1" = Table.AddColumn(#"Yeniden Adlandırılan Sütunlar", "İade mi", each Text.StartsWith([Fatura No], "IAD-")),
+		    #"Değiştirilen Tür2" = Table.TransformColumnTypes(#"Özel Eklendi1",{{"İade mi", type logical}}),
+		    #"Değiştirilen Değer5" = Table.ReplaceValue(#"Değiştirilen Tür2",null,"ANONIM",Replacer.ReplaceValue,{"Müşteri Kodu"}),
+		    #"Değiştirilen Değer6" = Table.ReplaceValue(#"Değiştirilen Değer5","","ANONIM",Replacer.ReplaceValue,{"Müşteri Kodu"}),
+		    #"Değiştirilen Değer7" = Table.ReplaceValue(#"Değiştirilen Değer6","","ANONIM",Replacer.ReplaceValue,{"Müşteri Kodu"})
+		in
+		    #"Değiştirilen Değer7"
+	lineageTag: c22d84ac-7c18-449a-a94f-e5e89df1dd13
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+
