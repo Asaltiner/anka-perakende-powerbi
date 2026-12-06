@@ -1,0 +1,116 @@
+table LocalDateTable_11d5f2a3-c00e-4219-a8cc-68a998b79480
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 17599104-0b46-469b-8425-9d79a9db0991
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: d65c14bd-7179-4966-b20f-5c5f1fa809f6
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Yıl = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2d8154fe-d499-48e6-8fa2-0d5eaa5ea9af
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1ede962-69a7-4e15-a0f0-3750273cffee
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Ay = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 66792719-db3a-4149-8bb2-7d508b45f92b
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f00503c9-c812-454e-a3a9-6ab21e95b583
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Çeyrek = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: c0d860fd-af74-4b7c-9784-3999f1f6af72
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Gün = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b235fea-63b7-4cb6-94b9-560bd2184869
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Tarih Hiyerarşisi'
+		lineageTag: 11bc8f5a-99ba-47a0-9895-2a4c95e98e4b
+
+		level Yıl
+			lineageTag: e1153ec1-6eb0-4582-83fd-9c59574ae706
+			column: Yıl
+
+		level Çeyrek
+			lineageTag: c95d6b8e-7140-4aff-8437-83fb8e913cdd
+			column: Çeyrek
+
+		level Ay
+			lineageTag: d86709d7-3163-4156-96df-ba1937a247cb
+			column: Ay
+
+		level Gün
+			lineageTag: 2df8255e-1015-44cd-85ee-7542080f18d4
+			column: Gün
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_11d5f2a3-c00e-4219-a8cc-68a998b79480 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('DimMusteri'[Doğum Tarihi])), 1, 1), Date(Year(MAX('DimMusteri'[Doğum Tarihi])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

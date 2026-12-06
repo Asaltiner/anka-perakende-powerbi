@@ -1,0 +1,101 @@
+table DimMusteri
+	lineageTag: 35299158-d89f-49fc-875b-31f02673b323
+
+	column 'Müşteri Kodu'
+		dataType: string
+		lineageTag: 583b5259-ff05-410e-b72f-e56c33ec5eac
+		summarizeBy: none
+		sourceColumn: Müşteri Kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ad Soyad'
+		dataType: string
+		lineageTag: 3635745f-06b6-477e-ac38-2da728a04820
+		summarizeBy: none
+		sourceColumn: Ad Soyad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cinsiyet
+		dataType: string
+		lineageTag: a7cf4f9c-aaef-453b-b00a-100c11796f5c
+		summarizeBy: none
+		sourceColumn: Cinsiyet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Doğum Tarihi'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 679c8c90-321d-45a7-ba6b-ea6b464acc35
+		summarizeBy: none
+		sourceColumn: Doğum Tarihi
+
+		variation Varyasyon
+			isDefault
+			relationship: 35f1f128-9ff0-4c51-86c7-dae13497692d
+			defaultHierarchy: LocalDateTable_11d5f2a3-c00e-4219-a8cc-68a998b79480.'Tarih Hiyerarşisi'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Şehir
+		dataType: string
+		lineageTag: d5a84803-26e4-437c-a42d-49b77b5dc16e
+		summarizeBy: none
+		sourceColumn: Şehir
+
+		annotation SummarizationSetBy = Automatic
+
+	column E-posta
+		dataType: string
+		lineageTag: 18f1b048-71b4-49ab-bcd8-fb7abbd1c797
+		summarizeBy: none
+		sourceColumn: E-posta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kayıt Tarihi'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b6a6e3e3-ddd1-483e-964a-632f1e6707b5
+		summarizeBy: none
+		sourceColumn: Kayıt Tarihi
+
+		variation Varyasyon
+			isDefault
+			relationship: d0f8cc46-fd0f-4f08-ba93-9480cde679d0
+			defaultHierarchy: LocalDateTable_05e14b3f-0e5e-4f13-8522-b47f054b5526.'Tarih Hiyerarşisi'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Telefon Temiz'
+		dataType: string
+		lineageTag: f6b0fe03-5faf-40d8-9333-e73c182e967c
+		summarizeBy: none
+		sourceColumn: Telefon Temiz
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMusteri = m
+		mode: import
+		source =
+				let
+				    Kaynak = MusteriEslesme,
+				    #"Özel Eklendi" = Table.AddColumn(Kaynak, "Asıl mı", each [Müşteri Kodu] = [Asıl Kod]),
+				    #"Filtrelenen Satırlar" = Table.SelectRows(#"Özel Eklendi", each ([Asıl mı] = true)),
+				    #"Kaldırılan Sütunlar" = Table.RemoveColumns(#"Filtrelenen Satırlar",{"Telefon", "Asıl Kod", "Asıl mı"}),
+				    #"Sıralanan Satırlar" = Table.Buffer(Table.Sort(#"Kaldırılan Sütunlar",{{"E-posta", Order.Descending}})),
+				    #"Kaldırılan Yinelenenler" = Table.Distinct(#"Sıralanan Satırlar", {"Müşteri Kodu"}),
+				    #"Eklenen Sorgu" = Table.Combine({#"Kaldırılan Yinelenenler", AnonimSatir})
+				in
+				    #"Eklenen Sorgu"
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

@@ -89,3 +89,79 @@ expression FactSatis_2025 =
 
 	annotation PBI_ResultType = Table
 
+expression Musteri_Temiz =
+		let
+		    Kaynak = Excel.Workbook(File.Contents(KlasorYolu & "Musteriler.xlsx"), null, true),
+		    Musteriler_Sheet = Kaynak{[Item="Musteriler",Kind="Sheet"]}[Data],
+		    #"Tanıtılan Üst Bilgiler" = Table.PromoteHeaders(Musteriler_Sheet, [PromoteAllScalars=true]),
+		    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Tanıtılan Üst Bilgiler",{{"Kayıt Tarihi", type date}, {"Müşteri Kodu", type text}, {"Ad Soyad", type text}, {"Cinsiyet", type text}, {"Şehir", type text}, {"Telefon", type text}, {"E-posta", type text}, {"Doğum Tarihi", type date}}),
+		    #"Kırpılmış Metin" = Table.TransformColumns(#"Değiştirilen Tür",{{"Müşteri Kodu", Text.Trim, type text}, {"Ad Soyad", Text.Trim, type text}, {"Cinsiyet", Text.Trim, type text}, {"Şehir", Text.Trim, type text}, {"Telefon", Text.Trim, type text}, {"E-posta", Text.Trim, type text}}),
+		    #"Temizlenmiş Metin" = Table.TransformColumns(#"Kırpılmış Metin",{{"Müşteri Kodu", Text.Clean, type text}, {"Ad Soyad", Text.Clean, type text}, {"Cinsiyet", Text.Clean, type text}, {"Şehir", Text.Clean, type text}, {"Telefon", Text.Clean, type text}, {"E-posta", Text.Clean, type text}}),
+		    #"Küçük Harf Yapılmış Metin" = Table.TransformColumns(#"Temizlenmiş Metin",{{"E-posta", Text.Lower, type text}}),
+		    #"Büyük Harf Yapılmış Her Kelime" = Table.TransformColumns(#"Küçük Harf Yapılmış Metin",{{"Ad Soyad", Text.Proper, type text}, {"Şehir", Text.Proper, type text}}),
+		    #"Değiştirilen Değer" = Table.ReplaceValue(#"Büyük Harf Yapılmış Her Kelime","  "," ",Replacer.ReplaceText,{"Ad Soyad"}),
+		    #"Değiştirilen Değer1" = Table.ReplaceValue(#"Değiştirilen Değer",#date(1899, 12, 31),null,Replacer.ReplaceValue,{"Doğum Tarihi"}),
+		    #"Kaldırılan Yinelenenler" = Table.Distinct(#"Değiştirilen Değer1"),
+		    #"Değiştirilen Değer2" = Table.ReplaceValue(#"Kaldırılan Yinelenenler","E","Erkek",Replacer.ReplaceValue,{"Cinsiyet"}),
+		    #"Değiştirilen Değer3" = Table.ReplaceValue(#"Değiştirilen Değer2","K","Kadın",Replacer.ReplaceValue,{"Cinsiyet"}),
+		    #"Değiştirilen Değer4" = Table.ReplaceValue(#"Değiştirilen Değer3",null,"Belirtilmemiş",Replacer.ReplaceValue,{"Cinsiyet"}),
+		    #"Özel Eklendi" = Table.AddColumn(#"Değiştirilen Değer4", "Telefon Temiz", each Text.End(Text.Select([Telefon], {"0".."9"}), 10)),
+		    #"Değiştirilen Tür1" = Table.TransformColumnTypes(#"Özel Eklendi",{{"Telefon Temiz", type text}})
+		in
+		    #"Değiştirilen Tür1"
+	lineageTag: 69281286-a607-4676-ad89-85079cae792c
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+
+expression TelefonGrup =
+		let
+		    Kaynak = Musteri_Temiz,
+		    #"Gruplanan Satırlar" = Table.Group(Kaynak, {"Telefon Temiz"}, {{"Asıl Kod", each List.Min([Müşteri Kodu]), type text}, {"Kayıt Sayısı", each Table.RowCount(_), Int64.Type}})
+		in
+		    #"Gruplanan Satırlar"
+	lineageTag: 2de2e550-1440-45a4-a868-83024f4acf35
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+
+expression MusteriEslesme =
+		let
+		    Kaynak = Musteri_Temiz,
+		    #"Birleştirilen Sorgular" = Table.NestedJoin(Kaynak, {"Telefon Temiz"}, TelefonGrup, {"Telefon Temiz"}, "TelefonGrup", JoinKind.LeftOuter),
+		    #"Genişletilen TelefonGrup" = Table.ExpandTableColumn(#"Birleştirilen Sorgular", "TelefonGrup", {"Asıl Kod"}, {"Asıl Kod"})
+		in
+		    #"Genişletilen TelefonGrup"
+	lineageTag: edd57cf2-96e3-459a-9533-ca036058d179
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+
+expression KodEslesme =
+		let
+		    Kaynak = MusteriEslesme,
+		    #"Kaldırılan Diğer Sütunlar" = Table.SelectColumns(Kaynak,{"Müşteri Kodu", "Asıl Kod"}),
+		    #"Kaldırılan Yinelenenler" = Table.Distinct(#"Kaldırılan Diğer Sütunlar")
+		in
+		    #"Kaldırılan Yinelenenler"
+	lineageTag: 6e71d7ef-f250-447c-898d-c98ed2a7c2ad
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+
+expression AnonimSatir =
+		let
+		    Kaynak = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcvTz9/P0VdJRcszLz8vMVfA9vOfo/JLUokygkFNqTmZRSWZObmpu5tH5SrGxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Müşteri Kodu" = _t, #"Ad Soyad" = _t, Cinsiyet = _t]),
+		    #"Değiştirilen Tür" = Table.TransformColumnTypes(Kaynak,{{"Müşteri Kodu", type text}, {"Ad Soyad", type text}, {"Cinsiyet", type text}})
+		in
+		    #"Değiştirilen Tür"
+	lineageTag: ec71fa9c-017b-4d52-845a-0c1e8edc6042
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

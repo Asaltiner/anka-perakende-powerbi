@@ -21,3 +21,17 @@ relationship AutoDetected_249c1763-ddeb-427d-89a4-a57dff7e3f3e
 	fromColumn: FactSatis.'Ürün Kodu'
 	toColumn: DimUrun.'Ürün Kodu'
 
+relationship 35f1f128-9ff0-4c51-86c7-dae13497692d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMusteri.'Doğum Tarihi'
+	toColumn: LocalDateTable_11d5f2a3-c00e-4219-a8cc-68a998b79480.Date
+
+relationship d0f8cc46-fd0f-4f08-ba93-9480cde679d0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMusteri.'Kayıt Tarihi'
+	toColumn: LocalDateTable_05e14b3f-0e5e-4f13-8522-b47f054b5526.Date
+
+relationship AutoDetected_0421b393-f5f5-49a6-bfe9-c436838c5a5f
+	fromColumn: FactSatis.'Müşteri Kodu'
+	toColumn: DimMusteri.'Müşteri Kodu'
+

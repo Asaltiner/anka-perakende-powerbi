@@ -41,14 +41,6 @@ table FactSatis
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Müşteri Kodu'
-		dataType: string
-		lineageTag: 4fc791ee-1b45-449f-bc99-f61c653d2a4d
-		summarizeBy: none
-		sourceColumn: Müşteri Kodu
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Ürün Kodu'
 		dataType: string
 		lineageTag: e95c3eb9-d95b-4702-bbbb-43be0b6095f6
@@ -104,13 +96,27 @@ table FactSatis
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Müşteri Kodu'
+		dataType: string
+		lineageTag: d7c5d692-2985-42ff-8d89-e73f9fbf4f31
+		summarizeBy: none
+		sourceColumn: Müşteri Kodu
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FactSatis = m
 		mode: import
 		source =
 				let
-				    Kaynak = Table.Combine({FactSatis_2024, FactSatis_2025})
+				    Kaynak = Table.Combine({FactSatis_2024, FactSatis_2025}),
+				    #"Birleştirilen Sorgular" = Table.NestedJoin(Kaynak, {"Müşteri Kodu"}, KodEslesme, {"Müşteri Kodu"}, "KodEslesme", JoinKind.LeftOuter),
+				    #"Genişletilen KodEslesme" = Table.ExpandTableColumn(#"Birleştirilen Sorgular", "KodEslesme", {"Asıl Kod"}, {"Asıl Kod"}),
+				    #"Özel Eklendi" = Table.AddColumn(#"Genişletilen KodEslesme", "Müşteri Kodu Yeni", each if [Asıl Kod] = null then [Müşteri Kodu] else [Asıl Kod]),
+				    #"Kaldırılan Sütunlar" = Table.RemoveColumns(#"Özel Eklendi",{"Müşteri Kodu", "Asıl Kod"}),
+				    #"Yeniden Adlandırılan Sütunlar" = Table.RenameColumns(#"Kaldırılan Sütunlar",{{"Müşteri Kodu Yeni", "Müşteri Kodu"}}),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Yeniden Adlandırılan Sütunlar",{{"Müşteri Kodu", type text}, {"Name", type text}, {"Fatura No", type text}, {"Şube Kodu", type text}, {"Ürün Kodu", type text}, {"Ödeme Tipi", type text}, {"Tarih", type date}, {"Adet", Int64.Type}, {"Birim Fiyat", Currency.Type}, {"İndirim Oranı", type number}})
 				in
-				    Kaynak
+				    #"Değiştirilen Tür"
 
 	annotation PBI_NavigationStepName = Gezinme
 
