@@ -29,7 +29,7 @@ table DimUrun
 		dataType: decimal
 		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
 		lineageTag: e1120a09-1e54-4847-a538-8ce2fd6ab5af
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Liste Fiyatı
 
 		annotation SummarizationSetBy = Automatic
@@ -40,7 +40,7 @@ table DimUrun
 		dataType: decimal
 		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
 		lineageTag: 1581ea6f-718e-45b9-a85d-bcd8ca7f7e45
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Birim Maliyet
 
 		annotation SummarizationSetBy = Automatic

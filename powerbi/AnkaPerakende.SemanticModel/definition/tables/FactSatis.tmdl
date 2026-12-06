@@ -1,0 +1,118 @@
+table FactSatis
+	lineageTag: 3f8b534d-ef17-40a8-9c3a-f23ee8f1f3ff
+
+	column Name
+		dataType: string
+		lineageTag: 9dcd698a-d1f7-42e6-8b7c-00a5056209bb
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fatura No'
+		dataType: string
+		lineageTag: 1fbc0d1b-956b-47a8-8394-a4ee67970d23
+		summarizeBy: none
+		sourceColumn: Fatura No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarih
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f9ddf85f-ff07-4673-9243-0833b3f93c0d
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		variation Varyasyon
+			isDefault
+			relationship: b9fbc1d4-883f-4a8d-a15c-bfa0ceb26e86
+			defaultHierarchy: LocalDateTable_02ac9a08-e732-42a3-a632-15678ee4303c.'Tarih Hiyerarşisi'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Şube Kodu'
+		dataType: string
+		lineageTag: 6df26a09-958d-47bb-ab7f-2c20ab06fd47
+		summarizeBy: none
+		sourceColumn: Şube Kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Müşteri Kodu'
+		dataType: string
+		lineageTag: 4fc791ee-1b45-449f-bc99-f61c653d2a4d
+		summarizeBy: none
+		sourceColumn: Müşteri Kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ürün Kodu'
+		dataType: string
+		lineageTag: e95c3eb9-d95b-4702-bbbb-43be0b6095f6
+		summarizeBy: none
+		sourceColumn: Ürün Kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adet
+		dataType: int64
+		formatString: 0
+		lineageTag: 51c10e6d-a06a-4b29-9c52-2641947a408e
+		summarizeBy: sum
+		sourceColumn: Adet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Birim Fiyat'
+		dataType: decimal
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: b704911f-d4fe-47ba-9849-ed60b095f065
+		summarizeBy: sum
+		sourceColumn: Birim Fiyat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	column 'İndirim Oranı'
+		dataType: double
+		lineageTag: acd65731-f1ce-4e91-88c5-95f511e7bf32
+		summarizeBy: sum
+		sourceColumn: İndirim Oranı
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ödeme Tipi'
+		dataType: string
+		lineageTag: cc33ebdc-f554-4bc3-a016-02f930c00f19
+		summarizeBy: none
+		sourceColumn: Ödeme Tipi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'İade mi'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cb3ab32f-b0f7-4600-8886-7e0a2b7deac9
+		summarizeBy: none
+		sourceColumn: İade mi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSatis = m
+		mode: import
+		source =
+				let
+				    Kaynak = Table.Combine({FactSatis_2024, FactSatis_2025})
+				in
+				    Kaynak
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+

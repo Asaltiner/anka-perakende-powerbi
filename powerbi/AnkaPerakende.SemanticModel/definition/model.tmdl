@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["KlasorYolu","DimSube","DimUrun","FactHedef","FactSatis_Kaynak","FactSatis_2024"]
+annotation PBI_QueryOrder = ["KlasorYolu","DimSube","DimUrun","FactHedef","FactSatis_Kaynak","FactSatis_2024","FactSatis_2025","FactSatis"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -18,6 +18,8 @@ ref table LocalDateTable_957f93fa-5a67-426d-a12d-bdea30f42906
 ref table DimUrun
 ref table FactHedef
 ref table LocalDateTable_0e3ec477-61ab-423e-9f6a-43b45c6412fd
+ref table FactSatis
+ref table LocalDateTable_02ac9a08-e732-42a3-a632-15678ee4303c
 
 ref cultureInfo tr-TR
 

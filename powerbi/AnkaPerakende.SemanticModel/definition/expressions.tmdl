@@ -55,3 +55,37 @@ expression FactSatis_2024 =
 
 	annotation PBI_ResultType = Table
 
+expression FactSatis_2025 =
+		let
+		    Kaynak = FactSatis_Kaynak,
+		    #"Filtrelenen Satırlar" = Table.SelectRows(Kaynak, each ([Yil] = "2025")),
+		    #"Özel Eklendi" = Table.AddColumn(#"Filtrelenen Satırlar", "Veri", each Table.PromoteHeaders(Table.Skip(Excel.Workbook([Content], false){[Item="Rapor", Kind="Sheet"]}[Data], 3))),
+		    #"Kaldırılan Sütunlar" = Table.RemoveColumns(#"Özel Eklendi",{"Content", "Yil"}),
+		    #"Genişletilen Veri" = Table.ExpandTableColumn(#"Kaldırılan Sütunlar", "Veri", {"FaturaNo", "SatisTarihi", "Sube", "MusteriNo", "UrunKod", "Miktar", "BirimFiyat", "IndirimOrani", "OdemeSekli"}, {"FaturaNo", "SatisTarihi", "Sube", "MusteriNo", "UrunKod", "Miktar", "BirimFiyat", "IndirimOrani", "OdemeSekli"}),
+		    #"Yeniden Adlandırılan Sütunlar" = Table.RenameColumns(#"Genişletilen Veri",{{"FaturaNo", "Fatura No"}, {"SatisTarihi", "Tarih"}, {"Sube", "Şube Kodu"}, {"MusteriNo", "Müşteri Kodu"}, {"UrunKod", "Ürün Kodu"}, {"Miktar", "Adet"}, {"BirimFiyat", "Birim Fiyat"}, {"IndirimOrani", "İndirim Oranı"}, {"OdemeSekli", "Ödeme Tipi"}}),
+		    #"Filtrelenen Satırlar1" = Table.SelectRows(#"Yeniden Adlandırılan Sütunlar", each Text.StartsWith([Fatura No], "FTR-") or Text.StartsWith([Fatura No], "IAD-")),
+		    #"Kırpılmış Metin" = Table.TransformColumns(#"Filtrelenen Satırlar1",{{"Şube Kodu", Text.Trim, type text}}),
+		    #"Büyük Harf Yapılmış Metin" = Table.TransformColumns(#"Kırpılmış Metin",{{"Şube Kodu", Text.Upper, type text}}),
+		    #"Değiştirilen Değer" = Table.ReplaceValue(#"Büyük Harf Yapılmış Metin","İ","I",Replacer.ReplaceText,{"Şube Kodu"}),
+		    #"Kırpılmış Metin1" = Table.TransformColumns(#"Değiştirilen Değer",{{"Ödeme Tipi", Text.Trim, type text}}),
+		    #"Değiştirilen Değer1" = Table.ReplaceValue(#"Kırpılmış Metin1","Banka kartı","Banka Kartı",Replacer.ReplaceValue,{"Ödeme Tipi"}),
+		    #"Değiştirilen Değer2" = Table.ReplaceValue(#"Değiştirilen Değer1","Havale","EFT/Havale",Replacer.ReplaceValue,{"Ödeme Tipi"}),
+		    #"Değiştirilen Değer3" = Table.ReplaceValue(#"Değiştirilen Değer2","KK","Kredi Kartı",Replacer.ReplaceValue,{"Ödeme Tipi"}),
+		    #"Değiştirilen Değer4" = Table.ReplaceValue(#"Değiştirilen Değer3","nakit","Nakit",Replacer.ReplaceValue,{"Ödeme Tipi"}),
+		    #"Değiştirilen Değer5" = Table.ReplaceValue(#"Değiştirilen Değer4","","ANONIM",Replacer.ReplaceValue,{"Müşteri Kodu"}),
+		    #"Değiştirilen Değer6" = Table.ReplaceValue(#"Değiştirilen Değer5","-","ANONIM",Replacer.ReplaceValue,{"Müşteri Kodu"}),
+		    #"Değiştirilen Tür" = Table.TransformColumnTypes(#"Değiştirilen Değer6",{{"Tarih", type date}}),
+		    #"Yerel Ayar ile Değiştirilen Tür" = Table.TransformColumnTypes(#"Değiştirilen Tür", {{"Tarih", type text}}, "tr-TR"),
+		    #"Değiştirilen Tür1" = Table.TransformColumnTypes(#"Yerel Ayar ile Değiştirilen Tür",{{"Tarih", type date}, {"Birim Fiyat", Currency.Type}, {"Adet", Int64.Type}, {"İndirim Oranı", type number}}),
+		    #"Kaldırılan Yinelenenler" = Table.Distinct(#"Değiştirilen Tür1"),
+		    #"Kaldırılan Yinelenenler1" = Table.Distinct(#"Kaldırılan Yinelenenler"),
+		    #"Özel Eklendi1" = Table.AddColumn(#"Kaldırılan Yinelenenler1", "İade mi", each Text.StartsWith([Fatura No], "IAD-")),
+		    #"Değiştirilen Tür2" = Table.TransformColumnTypes(#"Özel Eklendi1",{{"İade mi", type logical}})
+		in
+		    #"Değiştirilen Tür2"
+	lineageTag: ebd121ce-014f-41b6-81e8-f88f056c3d68
+
+	annotation PBI_NavigationStepName = Gezinme
+
+	annotation PBI_ResultType = Table
+
