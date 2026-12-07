@@ -24,11 +24,6 @@ table FactSatis
 		summarizeBy: none
 		sourceColumn: Tarih
 
-		variation Varyasyon
-			isDefault
-			relationship: b9fbc1d4-883f-4a8d-a15c-bfa0ceb26e86
-			defaultHierarchy: LocalDateTable_02ac9a08-e732-42a3-a632-15678ee4303c.'Tarih Hiyerarşisi'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

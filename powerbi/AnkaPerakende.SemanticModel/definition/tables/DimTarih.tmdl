@@ -1,0 +1,99 @@
+table DimTarih
+	lineageTag: 4bc1c105-00d6-4b07-b567-f046bc63c8e9
+	dataCategory: Time
+
+	column Tarih
+		isKey
+		formatString: Short Date
+		lineageTag: 798f1829-7b6d-40ed-925f-e823fbee6c95
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tarih]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yıl
+		formatString: 0
+		lineageTag: eeb2fad1-e3cf-45f3-83ce-b4d8b02d48f9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Yıl]
+
+		annotation SummarizationSetBy = User
+
+	column Çeyrek
+		lineageTag: a6778837-20ea-46f5-aa86-a5156f94fdfc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Çeyrek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ay No'
+		formatString: 0
+		lineageTag: a27439e8-7ac8-40e7-9de7-b5e9c5be6ee1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ay No]
+
+		annotation SummarizationSetBy = User
+
+	column Ay
+		lineageTag: 48dde3fa-2fd0-4d5a-87dd-f809aa027eff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ay]
+		sortByColumn: 'Ay No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yıl-Ay
+		lineageTag: 90f286db-f1ed-484a-8cfc-e02e0142227f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Yıl-Ay]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gün No'
+		formatString: 0
+		lineageTag: 8f840ae3-8bb8-4b32-bf28-36a0dff9c1e3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Gün No]
+
+		annotation SummarizationSetBy = User
+
+	column Gün
+		lineageTag: e9a5e506-b285-4022-9768-b7da66415821
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Gün]
+		sortByColumn: 'Gün No'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTarih = calculated
+		mode: import
+		source =
+				
+				VAR T = CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2025, 12, 31 ) )
+				RETURN
+				SELECTCOLUMNS (
+				    T,
+				    "Tarih", [Date],
+				    "Yıl", YEAR ( [Date] ),
+				    "Çeyrek", "Ç" & QUARTER ( [Date] ),
+				    "Ay No", MONTH ( [Date] ),
+				    "Ay", SWITCH ( MONTH ( [Date] ),
+				        1, "Ocak", 2, "Şubat", 3, "Mart", 4, "Nisan", 5, "Mayıs", 6, "Haziran",
+				        7, "Temmuz", 8, "Ağustos", 9, "Eylül", 10, "Ekim", 11, "Kasım", 12, "Aralık" ),
+				    "Yıl-Ay", FORMAT ( [Date], "yyyy-MM" ),
+				    "Gün No", WEEKDAY ( [Date], 2 ),
+				    "Gün", SWITCH ( WEEKDAY ( [Date], 2 ),
+				        1, "Pazartesi", 2, "Salı", 3, "Çarşamba", 4, "Perşembe",
+				        5, "Cuma", 6, "Cumartesi", 7, "Pazar" )
+				)
+
+	annotation PBI_Id = ce76fcb908e84e8cb42a71b6a6600846
+

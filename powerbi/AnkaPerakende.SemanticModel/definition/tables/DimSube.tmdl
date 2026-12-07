@@ -40,11 +40,6 @@ table DimSube
 		summarizeBy: none
 		sourceColumn: Açılış Tarihi
 
-		variation Varyasyon
-			isDefault
-			relationship: 291fbe9e-d5fd-4249-a303-2ca54d6fba2c
-			defaultHierarchy: LocalDateTable_957f93fa-5a67-426d-a12d-bdea30f42906.'Tarih Hiyerarşisi'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

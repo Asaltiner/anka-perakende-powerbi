@@ -1,18 +1,3 @@
-relationship 291fbe9e-d5fd-4249-a303-2ca54d6fba2c
-	joinOnDateBehavior: datePartOnly
-	fromColumn: DimSube.'Açılış Tarihi'
-	toColumn: LocalDateTable_957f93fa-5a67-426d-a12d-bdea30f42906.Date
-
-relationship 2cb449c3-bb21-4676-9a91-3e17ec7dce3f
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactHedef.Tarih
-	toColumn: LocalDateTable_0e3ec477-61ab-423e-9f6a-43b45c6412fd.Date
-
-relationship b9fbc1d4-883f-4a8d-a15c-bfa0ceb26e86
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactSatis.Tarih
-	toColumn: LocalDateTable_02ac9a08-e732-42a3-a632-15678ee4303c.Date
-
 relationship AutoDetected_03ad9471-f6eb-44ab-9d99-81ec4b92c7e2
 	fromColumn: FactSatis.'Şube Kodu'
 	toColumn: DimSube.'Şube Kodu'
@@ -21,17 +6,19 @@ relationship AutoDetected_249c1763-ddeb-427d-89a4-a57dff7e3f3e
 	fromColumn: FactSatis.'Ürün Kodu'
 	toColumn: DimUrun.'Ürün Kodu'
 
-relationship 35f1f128-9ff0-4c51-86c7-dae13497692d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: DimMusteri.'Doğum Tarihi'
-	toColumn: LocalDateTable_11d5f2a3-c00e-4219-a8cc-68a998b79480.Date
-
-relationship d0f8cc46-fd0f-4f08-ba93-9480cde679d0
-	joinOnDateBehavior: datePartOnly
-	fromColumn: DimMusteri.'Kayıt Tarihi'
-	toColumn: LocalDateTable_05e14b3f-0e5e-4f13-8522-b47f054b5526.Date
-
 relationship AutoDetected_0421b393-f5f5-49a6-bfe9-c436838c5a5f
 	fromColumn: FactSatis.'Müşteri Kodu'
 	toColumn: DimMusteri.'Müşteri Kodu'
+
+relationship 1866cdcc-83b3-7ebe-123b-b6687f3b6d7d
+	fromColumn: FactSatis.Tarih
+	toColumn: DimTarih.Tarih
+
+relationship d83ccade-6d57-dfe6-8bc2-4ecdd4d8c27d
+	fromColumn: FactHedef.Tarih
+	toColumn: DimTarih.Tarih
+
+relationship df33c36b-c808-1087-3b2e-02406ac90855
+	fromColumn: FactHedef.Şube
+	toColumn: DimSube.'Şube Kodu'
 

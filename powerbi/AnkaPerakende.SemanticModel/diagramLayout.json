@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 284.91646781992586,
         "y": 0
       },
       "nodes": [
@@ -42,7 +42,7 @@
           "nodeIndex": "FactHedef",
           "nodeLineageTag": "7b126fdd-3c6b-4f9d-89f3-11ea089d743e",
           "size": {
-            "height": 152,
+            "height": 169.64627853988731,
             "width": 234
           },
           "zIndex": 0
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 852,
-            "y": 0
+            "y": 190.90064965878054
           },
           "nodeIndex": "FactSatis",
           "nodeLineageTag": "3f8b534d-ef17-40a8-9c3a-f23ee8f1f3ff",
@@ -62,8 +62,8 @@
         },
         {
           "location": {
-            "x": 1136,
-            "y": 14
+            "x": 1168.0841427997952,
+            "y": 0
           },
           "nodeIndex": "DimMusteri",
           "nodeLineageTag": "35299158-d89f-49fc-875b-31f02673b323",
@@ -72,10 +72,35 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1480.9598713196108,
+            "y": 35.562135740092224
+          },
+          "nodeIndex": "DimTarih",
+          "nodeLineageTag": "4bc1c105-00d6-4b07-b567-f046bc63c8e9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1764.9598713196108,
+            "y": 193.45032482939027
+          },
+          "nodeIndex": "_Olcumler",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Tüm tablolar",
-      "zoomValue": 100,
+      "zoomValue": 49.5903428270541,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

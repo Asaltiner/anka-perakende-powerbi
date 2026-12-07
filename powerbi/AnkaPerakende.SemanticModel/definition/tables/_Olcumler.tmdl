@@ -1,0 +1,126 @@
+table _Olcumler
+	lineageTag: 1464eb3c-8f97-4d27-bea4-c77bd364fd27
+
+	measure 'Net Ciro' =
+			
+			SUMX (
+			    FactSatis,
+			    ABS ( FactSatis[Adet] ) * FactSatis[Birim Fiyat] * ( 1 - FactSatis[İndirim Oranı] )
+			        * IF ( FactSatis[İade mi], -1, 1 )
+			)
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: 8b9d807d-6823-435b-98eb-1fbea3d5d702
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure 'Brüt Satış' =
+			
+			SUMX (
+			    FILTER ( FactSatis, NOT FactSatis[İade mi] ),
+			    FactSatis[Adet] * FactSatis[Birim Fiyat] * ( 1 - FactSatis[İndirim Oranı] )
+			)
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: fb77b0b3-b0f8-4a68-9dca-7030ede8519f
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure 'İade Tutarı' = [Brüt Satış] - [Net Ciro]
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: ddf33230-d317-4976-b5b3-7c3a283f5221
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure Maliyet =
+			
+			SUMX (
+			    FactSatis,
+			    ABS ( FactSatis[Adet] ) * RELATED ( DimUrun[Birim Maliyet] )
+			        * IF ( FactSatis[İade mi], -1, 1 )
+			)
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: f2054fab-0dc0-43a4-8239-f682107a6769
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure 'Brüt Kâr' = [Net Ciro] - [Maliyet]
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: d7f3be4f-6e9c-4ea4-8a7c-b77f9b728fbc
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure 'Kâr Marjı %' = DIVIDE ( [Brüt Kâr], [Net Ciro] )
+		lineageTag: d2a1dc04-b3c1-477d-902b-c1387a3d40ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fatura Sayısı' =
+			
+			CALCULATE ( DISTINCTCOUNT ( FactSatis[Fatura No] ), FactSatis[İade mi] = FALSE () )
+		formatString: 0
+		lineageTag: cc226837-566c-4307-a9b2-cdb5a7aa3c28
+
+	measure 'Sepet Ortalaması' = DIVIDE ( [Brüt Satış], [Fatura Sayısı] )
+		formatString: "₺"#,0;-"₺"#,0;"₺"#,0
+		lineageTag: 5b0e207b-9dba-4a87-b0f3-26088bbf6260
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure 'İade Oranı %' = DIVIDE ( [İade Tutarı], [Brüt Satış] )
+		formatString: %0.0;-%0.0;%0.0
+		lineageTag: ae1bb46a-c197-488a-99d6-01009f5fd25e
+
+	measure 'Müşteri Sayısı' =
+			
+			CALCULATE ( DISTINCTCOUNT ( FactSatis[Müşteri Kodu] ), FactSatis[Müşteri Kodu] <> "ANONIM" )
+		formatString: 0
+		lineageTag: f1a7a031-13e6-4e47-afee-873d6cd5593c
+
+	measure Hedef = SUM ( FactHedef[Hedef Tutar] )
+		formatString: "₺"#,0;-"₺"#,0;"₺"#,0
+		lineageTag: 1a7b266c-6ed2-45f7-ae84-8cba820d852f
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure 'Hedef Gerçekleşme %' = DIVIDE ( [Net Ciro], [Hedef] )
+		formatString: %0.00;-%0.00;%0.00
+		lineageTag: 95e42447-6918-415a-aaeb-82fb4f5b1000
+
+	measure 'Net Ciro GY' = CALCULATE ( [Net Ciro], SAMEPERIODLASTYEAR ( DimTarih[Tarih] ) )
+		formatString: "₺"#,0;-"₺"#,0;"₺"#,0
+		lineageTag: b941fccd-a9bf-48a9-8af0-86ec545c67f5
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
+
+	measure 'Büyüme %' =
+			
+			IF (
+			    HASONEVALUE ( DimTarih[Yıl] ),
+			    DIVIDE ( [Net Ciro] - [Net Ciro GY], [Net Ciro GY] )
+			)
+		formatString: %0.0;-%0.0;%0.0
+		lineageTag: d260fdb7-8718-4832-868f-7d8b04503d19
+
+	column 'Sütun 1'
+		dataType: string
+		isHidden
+		lineageTag: b64eff82-ec8b-44c7-a9fc-f5fc0e569574
+		summarizeBy: none
+		sourceColumn: Sütun 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Olcumler = m
+		mode: import
+		source =
+				let
+				    Kaynak = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Sütun 1" = _t]),
+				    #"Değiştirilen Tür" = Table.TransformColumnTypes(Kaynak,{{"Sütun 1", type text}})
+				in
+				    #"Değiştirilen Tür"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

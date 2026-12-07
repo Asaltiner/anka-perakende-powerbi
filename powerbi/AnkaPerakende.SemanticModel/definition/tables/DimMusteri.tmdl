@@ -32,11 +32,6 @@ table DimMusteri
 		summarizeBy: none
 		sourceColumn: Doğum Tarihi
 
-		variation Varyasyon
-			isDefault
-			relationship: 35f1f128-9ff0-4c51-86c7-dae13497692d
-			defaultHierarchy: LocalDateTable_11d5f2a3-c00e-4219-a8cc-68a998b79480.'Tarih Hiyerarşisi'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -63,11 +58,6 @@ table DimMusteri
 		lineageTag: b6a6e3e3-ddd1-483e-964a-632f1e6707b5
 		summarizeBy: none
 		sourceColumn: Kayıt Tarihi
-
-		variation Varyasyon
-			isDefault
-			relationship: d0f8cc46-fd0f-4f08-ba93-9480cde679d0
-			defaultHierarchy: LocalDateTable_05e14b3f-0e5e-4f13-8522-b47f054b5526.'Tarih Hiyerarşisi'
 
 		annotation SummarizationSetBy = Automatic
 

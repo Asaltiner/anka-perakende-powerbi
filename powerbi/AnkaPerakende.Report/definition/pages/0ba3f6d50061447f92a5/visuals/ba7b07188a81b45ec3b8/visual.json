@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ba7b07188a81b45ec3b8",
+  "position": {
+    "x": 244.9410254058516,
+    "y": 279.50325598459142,
+    "z": 1,
+    "height": 279.50325598459142,
+    "width": 987.277630010089,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTarih"
+                    }
+                  },
+                  "Property": "Yıl"
+                }
+              },
+              "queryRef": "DimTarih.Yıl",
+              "nativeQueryRef": "Yıl"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Net Ciro"
+                }
+              },
+              "queryRef": "_Olcumler.Net Ciro",
+              "nativeQueryRef": "Net Ciro"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Hedef"
+                }
+              },
+              "queryRef": "_Olcumler.Hedef",
+              "nativeQueryRef": "Hedef"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Hedef Gerçekleşme %"
+                }
+              },
+              "queryRef": "_Olcumler.Hedef Gerçekleşme %",
+              "nativeQueryRef": "Hedef Gerçekleşme %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Büyüme %"
+                }
+              },
+              "queryRef": "_Olcumler.Büyüme %",
+              "nativeQueryRef": "Büyüme %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "İade Oranı %"
+                }
+              },
+              "queryRef": "_Olcumler.İade Oranı %",
+              "nativeQueryRef": "İade Oranı %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Sepet Ortalaması"
+                }
+              },
+              "queryRef": "_Olcumler.Sepet Ortalaması",
+              "nativeQueryRef": "Sepet Ortalaması"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0cf13ea42785b056bb9b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTarih"
+              }
+            },
+            "Property": "Yıl"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4161cf1197f5299c70b7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "Net Ciro"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8c46a89fa2a48818c2f4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "Hedef"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fe5ecb9afffee0f13e21",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "Hedef Gerçekleşme %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ffbe638764ab3a30a9e6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "Büyüme %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b0f9048cc3cee3fa38ab",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "İade Oranı %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2c93e314ef6ce93bc2e1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "Sepet Ortalaması"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
