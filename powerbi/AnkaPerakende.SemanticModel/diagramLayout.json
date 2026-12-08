@@ -4,13 +4,13 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 284.91646781992586,
+        "x": 0,
         "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 0,
+            "x": 38.3139113723459,
             "y": 26
           },
           "nodeIndex": "DimSube",
@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 284,
-            "y": 38
+            "x": 346.51217118645911,
+            "y": 33.9669566976478
           },
           "nodeIndex": "DimUrun",
           "nodeLineageTag": "cadee6e7-cef5-4277-9bed-bcc5c4960d86",
@@ -36,8 +36,8 @@
         },
         {
           "location": {
-            "x": 568,
-            "y": 74
+            "x": 626.4791278841069,
+            "y": 65.93391339529559
           },
           "nodeIndex": "FactHedef",
           "nodeLineageTag": "7b126fdd-3c6b-4f9d-89f3-11ea089d743e",
@@ -49,8 +49,8 @@
         },
         {
           "location": {
-            "x": 852,
-            "y": 190.90064965878054
+            "x": 662.44696478944661,
+            "y": 485.31281073049109
           },
           "nodeIndex": "FactSatis",
           "nodeLineageTag": "3f8b534d-ef17-40a8-9c3a-f23ee8f1f3ff",
@@ -62,7 +62,7 @@
         },
         {
           "location": {
-            "x": 1168.0841427997952,
+            "x": 956.34936942630475,
             "y": 0
           },
           "nodeIndex": "DimMusteri",
@@ -75,8 +75,8 @@
         },
         {
           "location": {
-            "x": 1480.9598713196108,
-            "y": 35.562135740092224
+            "x": 1271.2416195972962,
+            "y": 41.611700693620527
           },
           "nodeIndex": "DimTarih",
           "nodeLineageTag": "4bc1c105-00d6-4b07-b567-f046bc63c8e9",
@@ -88,10 +88,11 @@
         },
         {
           "location": {
-            "x": 1764.9598713196108,
-            "y": 193.45032482939027
+            "x": 1556.8548353797532,
+            "y": 68.425982456472084
           },
           "nodeIndex": "_Olcumler",
+          "nodeLineageTag": "1464eb3c-8f97-4d27-bea4-c77bd364fd27",
           "size": {
             "height": 104,
             "width": 234

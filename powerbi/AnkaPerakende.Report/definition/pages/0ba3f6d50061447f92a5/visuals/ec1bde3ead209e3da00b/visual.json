@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ec1bde3ead209e3da00b",
+  "position": {
+    "x": 613.38112866212168,
+    "y": 306.00445568602493,
+    "z": 7000,
+    "height": 314.23775942645608,
+    "width": 616.12556324226546,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSube"
+                    }
+                  },
+                  "Property": "Şube Adı"
+                }
+              },
+              "queryRef": "DimSube.Şube Adı",
+              "nativeQueryRef": "Şube Adı",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Net Ciro"
+                }
+              },
+              "queryRef": "_Olcumler.Net Ciro",
+              "nativeQueryRef": "Net Ciro"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Olcumler"
+                  }
+                },
+                "Property": "Net Ciro"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

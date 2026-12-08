@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "415e8021c794811239cc",
+  "position": {
+    "x": 572.21460995996586,
+    "y": 316.9821940065998,
+    "z": 3000,
+    "height": 392.45414496055213,
+    "width": 677.87534129549908,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSube"
+                    }
+                  },
+                  "Property": "Şube Adı"
+                }
+              },
+              "queryRef": "DimSube.Şube Adı",
+              "nativeQueryRef": "Şube Adı Sayısı",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Hedef Gerçekleşme %"
+                }
+              },
+              "queryRef": "_Olcumler.Hedef Gerçekleşme %",
+              "nativeQueryRef": "Hedef Gerçekleşme %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Olcumler"
+                  }
+                },
+                "Property": "Hedef Gerçekleşme %"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

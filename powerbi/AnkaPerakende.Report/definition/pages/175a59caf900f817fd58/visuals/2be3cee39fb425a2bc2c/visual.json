@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "2be3cee39fb425a2bc2c",
+  "position": {
+    "x": 28.816563091509071,
+    "y": 35.677649541868377,
+    "z": 1000,
+    "height": 259.34906782358166,
+    "width": 893.31345583678126,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSube"
+                    }
+                  },
+                  "Property": "Şube Adı"
+                }
+              },
+              "queryRef": "DimSube.Şube Adı",
+              "nativeQueryRef": "Şube Adı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Net Ciro"
+                }
+              },
+              "queryRef": "_Olcumler.Net Ciro",
+              "nativeQueryRef": "Net Ciro"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Hedef"
+                }
+              },
+              "queryRef": "_Olcumler.Hedef",
+              "nativeQueryRef": "Hedef"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Hedef Gerçekleşme %"
+                }
+              },
+              "queryRef": "_Olcumler.Hedef Gerçekleşme %",
+              "nativeQueryRef": "Hedef Gerçekleşme %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Büyüme %"
+                }
+              },
+              "queryRef": "_Olcumler.Büyüme %",
+              "nativeQueryRef": "Büyüme %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Kâr Marjı %"
+                }
+              },
+              "queryRef": "_Olcumler.Kâr Marjı %",
+              "nativeQueryRef": "Kâr Marjı %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Sepet Ortalaması"
+                }
+              },
+              "queryRef": "_Olcumler.Sepet Ortalaması",
+              "nativeQueryRef": "Sepet Ortalaması"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "İade Oranı %"
+                }
+              },
+              "queryRef": "_Olcumler.İade Oranı %",
+              "nativeQueryRef": "İade Oranı %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Olcumler"
+                  }
+                },
+                "Property": "Kâr Marjı %"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "_Olcumler"
+                            }
+                          },
+                          "Property": "Hedef Gerçekleşme %"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'minColor'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'maxColor'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Olcumler.Hedef Gerçekleşme %"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

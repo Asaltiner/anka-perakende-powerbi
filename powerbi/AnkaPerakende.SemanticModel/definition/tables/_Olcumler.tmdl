@@ -49,9 +49,8 @@ table _Olcumler
 		annotation PBI_FormatHint = {"currencyCulture":"tr-TR"}
 
 	measure 'Kâr Marjı %' = DIVIDE ( [Brüt Kâr], [Net Ciro] )
+		formatString: %0.0;-%0.0;%0.0
 		lineageTag: d2a1dc04-b3c1-477d-902b-c1387a3d40ff
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Fatura Sayısı' =
 			

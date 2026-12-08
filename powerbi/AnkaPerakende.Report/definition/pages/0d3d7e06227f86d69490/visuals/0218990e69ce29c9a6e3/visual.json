@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "0218990e69ce29c9a6e3",
+  "position": {
+    "x": 32.857142857142861,
+    "y": 290,
+    "z": 3002,
+    "height": 374.28571428571433,
+    "width": 627.14285714285722,
+    "tabOrder": 3002
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMusteri"
+                    }
+                  },
+                  "Property": "Şehir"
+                }
+              },
+              "queryRef": "DimMusteri.Şehir",
+              "nativeQueryRef": "Şehir",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Müşteri Sayısı"
+                }
+              },
+              "queryRef": "_Olcumler.Müşteri Sayısı",
+              "nativeQueryRef": "Müşteri Sayısı"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Olcumler"
+                  }
+                },
+                "Property": "Müşteri Sayısı"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "818b23e10a2c93ff4a83",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMusteri"
+              }
+            },
+            "Property": "Şehir"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f2be6775fad200c0f9bf",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "Müşteri Sayısı"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
